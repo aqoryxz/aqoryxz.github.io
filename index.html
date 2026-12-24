@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <title>Aqoryx</title>
+  <meta name="description" content="somewhere between here and nowhere.">
+  <style>
+    :root { color-scheme: dark; --muted:#92929a; --line:rgba(255,255,255,.16); }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; overflow-x:hidden; color:#eee;
+      background:
+        radial-gradient(ellipse at 50% 18%, rgba(120,120,130,.13), transparent 38%),
+        radial-gradient(ellipse at 15% 85%, rgba(100,100,110,.08), transparent 35%),
+        #080808;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      display:flex; justify-content:center; align-items:center; padding:54px 18px;
+    }
+    #stars { position:fixed; inset:0; width:100%; height:100%; z-index:-1; opacity:.8; }
+    .mist {
+      position:fixed; inset:-20%; z-index:-1; pointer-events:none;
+      background:radial-gradient(ellipse at 25% 45%, rgba(180,180,190,.055), transparent 34%),
+                 radial-gradient(ellipse at 78% 68%, rgba(180,180,190,.045), transparent 30%);
+      filter:blur(28px); animation:drift 24s ease-in-out infinite alternate;
+    }
+    @keyframes drift { from { transform:translate(-2%,1%) scale(1); } to { transform:translate(2%,-2%) scale(1.08); } }
+    main { width:min(100%, 760px); text-align:center; animation:rise 1s ease both; }
+    @keyframes rise { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+    .avatar-wrap {
+      width:148px; height:148px; margin:0 auto 27px; padding:3px; border-radius:50%;
+      border:1px solid rgba(255,255,255,.58); box-shadow:0 0 35px rgba(255,255,255,.10);
+      position:relative;
+    }
+    .avatar-wrap:after { content:""; position:absolute; inset:-9px; border:1px solid rgba(255,255,255,.15); border-radius:50%; transform:rotate(-18deg) scaleX(1.55); }
+    .avatar { width:100%; height:100%; border-radius:50%; object-fit:cover; filter:grayscale(1); }
+    h1 { margin:0; font-family:Georgia, "Times New Roman", serif; font-weight:400; font-size:clamp(3rem, 9vw, 5rem); letter-spacing:.035em; }
+    .tagline { color:#aaa; letter-spacing:.12em; font-size:.94rem; margin:13px 0 27px; }
+    .status { display:flex; justify-content:center; align-items:center; gap:12px; color:#bdbdc3; font: .78rem ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing:.11em; margin-bottom:38px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:#a8d7c3; box-shadow:0 0 12px #a8d7c3; display:inline-block; }
+    .sep { color:#555; }
+    .links { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-bottom:30px; }
+    .link {
+      color:#eee; text-decoration:none; border:1px solid var(--line); border-radius:16px; padding:17px 12px;
+      display:flex; justify-content:center; align-items:center; gap:10px; background:rgba(10,10,10,.55);
+      transition:transform .22s ease, border-color .22s ease, background .22s ease;
+    }
+    .link:hover { transform:translateY(-4px); border-color:rgba(255,255,255,.55); background:rgba(255,255,255,.06); }
+    .link svg { width:20px; height:20px; fill:currentColor; flex:none; }
+    .player { text-align:left; border:1px solid var(--line); border-radius:18px; padding:13px; background:rgba(10,10,10,.72); }
+    .player iframe { display:block; width:100%; height:152px; border:0; border-radius:12px; }
+    footer { color:#777; font: .75rem ui-monospace, monospace; letter-spacing:.12em; margin-top:36px; }
+    @media (max-width:560px) {
+      body { padding:42px 16px; }
+      .links { grid-template-columns:1fr; gap:10px; }
+      .link { padding:15px; }
+      .avatar-wrap { width:132px; height:132px; }
+      .status { font-size:.68rem; gap:8px; letter-spacing:.06em; }
+      .player iframe { height:152px; }
+    }
+    @media (prefers-reduced-motion:reduce) { *, *:before, *:after { animation:none!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas><div class="mist"></div>
+  <main>
+    <div class="avatar-wrap"><img class="avatar" src="assets/avatar.jpg" alt="Black and white anime avatar"></div>
+    <h1>Aqoryx</h1>
+    <p class="tagline">somewhere between here and nowhere.</p>
+    <div class="status"><span class="dot"></span><span>around</span><span class="sep">|</span><span>LOCAL TIME <span id="clock">--:--</span> (EET)</span></div>
+
+    <nav class="links" aria-label="Social links">
+      <a class="link" href="https://discord.com/channels/@me/1541208147904176209" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7 5.3A18 18 0 0 0 15.3 4l-.5 1a16 16 0 0 0-5.6 0l-.5-1a18 18 0 0 0-4.4 1.3C1.5 9.4.7 13.4 1.1 17.4a18 18 0 0 0 5.4 2.7l1.2-2a11 11 0 0 1-1.9-.9l.5-.4a12.8 12.8 0 0 0 11.4 0l.5.4a11 11 0 0 1-1.9.9l1.2 2a18 18 0 0 0 5.4-2.7c.5-4.6-.8-8.6-3.2-12.1ZM8.7 14.7c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Zm6.6 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2Z"/></svg>
+        Discord
+      </a>
+      <a class="link" href="https://open.spotify.com/user/31nzv4vxcsyjfaefibrqsage2cqa" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8A10.2 10.2 0 1 0 12 22.2 10.2 10.2 0 0 0 12 1.8Zm4.7 14.7a.8.8 0 0 1-1.1.3c-2.9-1.8-6.5-2.2-10.8-1.2a.8.8 0 1 1-.4-1.5c4.7-1.1 8.7-.7 12 1.4.4.2.5.7.3 1Zm1.2-2.8a1 1 0 0 1-1.3.3c-3.3-2-8.2-2.6-12-1.4a1 1 0 0 1-.6-1.8c4.4-1.3 9.8-.7 13.6 1.6.5.3.6.9.3 1.3Zm.1-2.9c-4-2.4-10.5-2.7-14.3-1.5a1.1 1.1 0 1 1-.7-2.1c4.4-1.3 11.6-1 16.1 1.7a1.1 1.1 0 0 1-1.1 1.9Z"/></svg>
+        Spotify
+      </a>
+      <a class="link" href="https://www.youtube.com/@tw1l1-es" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.9V8.1l6.5 3.9-6.5 3.9Z"/></svg>
+        YouTube
+      </a>
+    </nav>
+
+    <section class="player" aria-label="Spotify playlist player">
+      <iframe title="Aqoryx Spotify playlist" src="https://open.spotify.com/embed/playlist/4sBh85Al2cPMsEa153v3ez?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </section>
+    <footer>made with ♡ by Aqoryx</footer>
+  </main>
+  <script>
+    const clock = document.getElementById('clock');
+    function updateClock() {
+      clock.textContent = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Africa/Cairo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+      }).format(new Date());
+    }
+    updateClock(); setInterval(updateClock, 15000);
+
+    // Lightweight floating particles with soft twinkles and faint constellation threads.
+    const canvas = document.getElementById('stars'), ctx = canvas.getContext('2d');
+    let particles = [], w = 0, h = 0, dpr = 1, lastFrame = 0;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      w = innerWidth; h = innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.min(68, Math.max(28, Math.floor(w * h / 17000)));
+      particles = Array.from({length: count}, () => ({
+        x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.45+.35,
+        alpha: Math.random()*.42+.12, vx:(Math.random()-.5)*.12,
+        vy:-(Math.random()*.20+.035), phase:Math.random()*Math.PI*2,
+        glow:Math.random()>.82
+      }));
+    }
+    function draw(now) {
+      if (reducedMotion) return;
+      if (now-lastFrame < 30) { requestAnimationFrame(draw); return; }
+      lastFrame=now; ctx.clearRect(0,0,w,h);
+      for (const p of particles) {
+        p.x+=p.vx; p.y+=p.vy;
+        if(p.y < -12){p.y=h+10;p.x=Math.random()*w;}
+        if(p.x < -12)p.x=w+10; if(p.x>w+12)p.x=-10;
+        const pulse=.68+Math.sin(now/(p.glow?850:1500)+p.phase)*.25;
+        ctx.globalAlpha=p.alpha*pulse; ctx.fillStyle='#f3f1ee';
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();
+        if(p.glow){ctx.globalAlpha=.08*pulse;ctx.beginPath();ctx.arc(p.x,p.y,p.r*5,0,Math.PI*2);ctx.fill();}
+      }
+      ctx.lineWidth=.55;
+      for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){
+        const a=particles[i],b=particles[j],dx=a.x-b.x,dy=a.y-b.y,dist=Math.sqrt(dx*dx+dy*dy);
+        if(dist<112){ctx.globalAlpha=(1-dist/112)*.075;ctx.strokeStyle='#d9d9df';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+      }
+      ctx.globalAlpha=1; requestAnimationFrame(draw);
+    }
+    resize(); addEventListener('resize',resize,{passive:true});
+    if(!reducedMotion)requestAnimationFrame(draw);
+    else { for(const p of particles){ctx.globalAlpha=p.alpha;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1; }
+  </script>
+</body>
+</html>
